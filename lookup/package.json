@@ -1,0 +1,14 @@
+{
+  "name": "my-wishlist-lookup",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reads a product's name and price from a shop's page, for My Wishlist's \"Fill in from link\".",
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}
