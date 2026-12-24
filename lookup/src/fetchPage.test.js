@@ -148,7 +148,10 @@ describe('fetchPage', () => {
   it('reports an error page, something that is not a page, and a site that is not there', async () => {
     const resolve = async () => PUBLIC
     const options = (request) => ({ resolve, request })
-    expect(await codeOf(fetchPage('https://example.com/', options(async () => ({ status: 404, headers: {}, body: null }))))).toBe('fetch-failed')
+    expect(await codeOf(fetchPage('https://example.com/', options(async () => ({ status: 500, headers: {}, body: null }))))).toBe('fetch-failed')
+    for (const [status, code] of [[401, 'refused'], [403, 'refused'], [429, 'refused'], [404, 'not-found'], [410, 'not-found']]) {
+      expect(await codeOf(fetchPage('https://example.com/', options(async () => ({ status, headers: {}, body: null }))))).toBe(code)
+    }
     expect(await codeOf(fetchPage('https://example.com/a.pdf', options(async () => ({ status: 200, headers: {}, body: null }))))).toBe('not-a-page')
     expect(await codeOf(fetchPage('https://example.com/', options(async () => { throw new Error('ECONNREFUSED') })))).toBe('fetch-failed')
     expect(await codeOf(fetchPage('https://nowhere.example/', { resolve: async () => { throw new Error('ENOTFOUND') } }))).toBe('fetch-failed')

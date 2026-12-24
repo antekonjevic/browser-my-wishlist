@@ -29,7 +29,9 @@ When it can't answer, the status says why and the body is `{ "error": "<code>" }
 | 403 | `forbidden-origin` | The request doesn't come from an allowed site |
 | 422 | `not-a-page` | The address is not an HTML page |
 | 429 | `rate-limited` | Too many lookups from one visitor; `Retry-After` says when to try again |
-| 502 | `fetch-failed` | The shop couldn't be reached or answered with an error |
+| 502 | `refused` | The shop doesn't let programs read the page (it answered 401, 403 or 429) |
+| 502 | `not-found` | The shop has no such page |
+| 502 | `fetch-failed` | The shop couldn't be reached or answered with another error |
 | 503 | `busy` | Too many lookups are running at once |
 | 504 | `timeout` | The shop took more than 8 seconds |
 
@@ -41,7 +43,7 @@ It reads what shops publish for search engines and link previews, in this order:
 
 Some shops can't be read:
 
-- Shops that turn automated readers away answer with an error or an empty page. In a trial on 2026-12-20, IKEA, Apple, Steam and GOG gave a name and a price; LEGO and Amazon refused.
+- Shops that turn automated readers away answer with an error or an empty page. In December 2026, IKEA, Apple, Steam and GOG gave a name and a price; Amazon, LEGO, eBay, Etsy, Decathlon, Zara and H&M refused.
 - Shops that add the price with scripts, or publish no structured data, give a name from the title and no price.
 
 The service says who it is (`MyWishlistLookup/1.0`) and does not pretend to be a browser. A shop's price may differ by country: the shop sees the server's location, not the visitor's.

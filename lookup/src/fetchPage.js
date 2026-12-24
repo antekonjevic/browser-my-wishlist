@@ -16,6 +16,9 @@ const MAX_REDIRECTS = 4
 const MAX_BYTES = 3 * 1024 * 1024
 const TIMEOUT_MS = 8000
 const CONNECT_ATTEMPT_MS = 2000
+// How a site says that it doesn't want to be read by a program, and that a page isn't there.
+const REFUSED = [401, 403, 429]
+const NOT_FOUND = [404, 410]
 const DEFAULT_USER_AGENT = 'MyWishlistLookup/1.0 (link preview)'
 
 /** A failure the caller can tell the visitor about. `code` is part of the service's API. */
@@ -193,6 +196,8 @@ export async function fetchPage(
       url = checkUrl(next)
       continue
     }
+    if (REFUSED.includes(status)) throw new LookupError('refused', `The site refused with ${status}.`)
+    if (NOT_FOUND.includes(status)) throw new LookupError('not-found', 'The site has no such page.')
     if (status !== 200) throw new LookupError('fetch-failed', `The site answered with ${status}.`)
     if (body === null) throw new LookupError('not-a-page', 'That address is not a web page.')
     return decodeHtml(body, headers['content-type'])

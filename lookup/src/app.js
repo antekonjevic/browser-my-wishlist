@@ -21,6 +21,8 @@ const STATUS = {
   'blocked-host': 400,
   'not-a-page': 422,
   'fetch-failed': 502,
+  'not-found': 502,
+  refused: 502,
   timeout: 504,
 }
 

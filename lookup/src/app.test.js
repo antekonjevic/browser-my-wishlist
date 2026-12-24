@@ -68,6 +68,8 @@ describe('the lookup service', () => {
     ['blocked-host', 400],
     ['not-a-page', 422],
     ['fetch-failed', 502],
+    ['not-found', 502],
+    ['refused', 502],
     ['timeout', 504],
   ])('reports %s as %i', async (code, status) => {
     const get = await start({

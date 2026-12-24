@@ -17,6 +17,8 @@ const MESSAGES = {
   'blocked-host': "That link can't be read. Check that it is a full web address.",
   'not-a-page': `That link isn't a web page. ${BY_HAND}`,
   'fetch-failed': `The shop's page couldn't be read. ${BY_HAND}`,
+  'not-found': `The shop says that page doesn't exist. Check the link, or fill in the details yourself.`,
+  refused: `This shop doesn't let other programs read its pages. ${BY_HAND}`,
   timeout: `The shop took too long to answer. ${BY_HAND}`,
   'rate-limited': "That's a lot of lookups. Try again in a few minutes.",
   busy: 'The lookup is busy. Try again in a moment.',

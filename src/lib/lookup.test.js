@@ -79,6 +79,8 @@ describe('lookupProduct', () => {
     [400, 'blocked-host', "can't be read"],
     [422, 'not-a-page', "isn't a web page"],
     [502, 'fetch-failed', "couldn't be read"],
+    [502, 'not-found', "doesn't exist"],
+    [502, 'refused', "doesn't let other programs"],
     [504, 'timeout', 'took too long'],
     [429, 'rate-limited', 'a lot of lookups'],
     [503, 'busy', 'busy'],
